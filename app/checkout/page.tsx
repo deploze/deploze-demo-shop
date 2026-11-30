@@ -3,10 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { loadCart, saveCart, type CartItem } from '@/lib/cart';
-import { formatPrice, getProduct } from '@/lib/products';
-
-const FREE_SHIPPING_FROM_CENTS = 5000;
-const SHIPPING_CENTS = 500;
+import { priceCart } from '@/lib/pricing';
+import { formatPrice } from '@/lib/products';
 
 type Status =
   | { state: 'idle' }
@@ -31,13 +29,7 @@ export default function CheckoutPage() {
     );
   }
 
-  const lines = cart.flatMap((item) => {
-    const product = getProduct(item.productId);
-    return product ? [{ product, quantity: item.quantity, lineCents: product.priceCents * item.quantity }] : [];
-  });
-  const subtotalCents = lines.reduce((sum, line) => sum + line.lineCents, 0);
-  const shippingCents = subtotalCents === 0 || subtotalCents >= FREE_SHIPPING_FROM_CENTS ? 0 : SHIPPING_CENTS;
-  const totalCents = subtotalCents + shippingCents;
+  const { lines, shippingCents, totalCents } = priceCart(cart);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();

@@ -1,9 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { CartItem } from '@/lib/cart';
+import { priceCart } from '@/lib/pricing';
 import { getProduct } from '@/lib/products';
-
-const FREE_SHIPPING_FROM_CENTS = 5000;
-const SHIPPING_CENTS = 500;
 
 type Order = {
   name: string;
@@ -48,13 +46,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: order }, { status: 400 });
   }
 
-  const subtotalCents = order.items.reduce(
-    (sum, item) => sum + getProduct(item.productId)!.priceCents * item.quantity,
-    0,
-  );
-  const shippingCents = subtotalCents >= FREE_SHIPPING_FROM_CENTS ? 0 : SHIPPING_CENTS;
+  const { totalCents } = priceCart(order.items);
 
   // No payment and no database: the order exists only in this response.
   const orderId = `ord_${crypto.randomUUID().slice(0, 8)}`;
-  return NextResponse.json({ ok: true, orderId, totalCents: subtotalCents + shippingCents });
+  return NextResponse.json({ ok: true, orderId, totalCents });
 }
