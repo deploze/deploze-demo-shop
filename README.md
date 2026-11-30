@@ -7,16 +7,19 @@ deploy that fixes it.
 
 ## The three commits
 
-The history of `main` is the demo:
+The first three commits on `main` are the demo:
 
 1. **Initial demo shop**: the working shop, with the Deploze SDK installed.
 2. **Refactor checkout pricing**: moves the price calculation into a shared
    helper. It breaks checkout: `POST /api/checkout` returns 500 and the
    `/checkout` page fails to render.
+   **[Deploze's report on this deploy: Critical](https://app.deploze.com/demo/c988e312-865e-439d-8c33-eef0da200d34)**
 3. **Fix checkout pricing**: the fix.
+   **[Deploze's report on this deploy: checkout fixed](https://app.deploze.com/demo/0c28488f-d6af-4ba1-b877-c8e9ab85730e)**
 
-Each commit is deployed to Vercel production on its own, with real traffic
-before and after, and Deploze reports a verdict for each deploy.
+Each commit was deployed to Vercel production on its own, with steady traffic
+before and after, and Deploze reported a verdict on each deploy. The reports
+are public, and each links to the other.
 
 ## What's in it
 
