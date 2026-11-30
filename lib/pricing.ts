@@ -17,7 +17,7 @@ export type PricedCart = {
   totalCents: number;
 };
 
-const catalog = new Map(products.map((product) => [product.slug, product]));
+const catalog = new Map(products.map((product) => [product.id, product]));
 
 export function priceCart(items: CartItem[]): PricedCart {
   const lines = items.map((item) => {
