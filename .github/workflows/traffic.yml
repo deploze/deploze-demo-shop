@@ -1,0 +1,45 @@
+# Sends light traffic to the production site every 5 minutes so every route
+# has a steady pre-deploy baseline in Deploze. Set the repository variable
+# DEMO_SHOP_URL (Settings → Secrets and variables → Actions → Variables) to
+# the production URL, e.g. https://deploze-demo-shop.vercel.app
+name: Demo traffic
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: demo-traffic
+  cancel-in-progress: false
+
+jobs:
+  traffic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    if: ${{ vars.DEMO_SHOP_URL != '' }}
+    env:
+      BASE_URL: ${{ vars.DEMO_SHOP_URL }}
+    steps:
+      - name: Send requests
+        run: |
+          set -u
+          base="${BASE_URL%/}"
+          ua="deploze-demo-traffic/1.0 (+https://github.com/deploze/deploze-demo-shop)"
+          order='{"name":"Demo Visitor","email":"visitor@example.com","items":[{"productId":"sku_1001","quantity":1},{"productId":"sku_1003","quantity":2}]}'
+
+          hit() {
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 -A "$ua" "$@" || echo "ERR")
+            echo "$code  ${*: -1}"
+          }
+
+          for round in 1 2 3; do
+            hit "$base/"
+            hit "$base/products"
+            hit "$base/checkout"
+            hit "$base/api/products"
+            hit -X POST -H 'content-type: application/json' --data "$order" "$base/api/checkout"
+            sleep $((RANDOM % 20 + 5))
+          done

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "sku_1001",
+    "slug": "canvas-tote",
+    "name": "Canvas Tote",
+    "description": "Heavy cotton tote with an inside pocket.",
+    "priceCents": 2400
+  },
+  {
+    "id": "sku_1002",
+    "slug": "enamel-mug",
+    "name": "Enamel Mug",
+    "description": "12 oz camp mug that survives being dropped.",
+    "priceCents": 1800
+  },
+  {
+    "id": "sku_1003",
+    "slug": "field-notebook",
+    "name": "Field Notebook",
+    "description": "Pocket notebook, 48 dot-grid pages, pack of three.",
+    "priceCents": 1200
+  },
+  {
+    "id": "sku_1004",
+    "slug": "wool-beanie",
+    "name": "Wool Beanie",
+    "description": "Merino rib-knit beanie in charcoal.",
+    "priceCents": 3200
+  },
+  {
+    "id": "sku_1005",
+    "slug": "sticker-pack",
+    "name": "Sticker Pack",
+    "description": "Five vinyl stickers, weatherproof.",
+    "priceCents": 600
+  }
+]
